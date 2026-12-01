@@ -1,0 +1,30 @@
+public import RFC_4122
+
+extension IETF.RFC.`9562`.UUID {
+
+    public static let `nil` = Self(
+        bytes: (
+            0x00, 0x00, 0x00, 0x00,
+            0x00, 0x00, 0x00, 0x00,
+            0x00, 0x00, 0x00, 0x00,
+            0x00, 0x00, 0x00, 0x00
+        )
+    )
+
+    public static let max = Self(
+        bytes: (
+            0xFF, 0xFF, 0xFF, 0xFF,
+            0xFF, 0xFF, 0xFF, 0xFF,
+            0xFF, 0xFF, 0xFF, 0xFF,
+            0xFF, 0xFF, 0xFF, 0xFF
+        )
+    )
+
+    public var isNil: Bool {
+        self == .nil
+    }
+
+    public var isMax: Bool {
+        self == .max
+    }
+}
