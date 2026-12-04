@@ -13,8 +13,8 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "RFC 9562",
-            targets: ["RFC 9562"]
+            name: "IETF RFC 9562",
+            targets: ["IETF RFC 9562"]
         )
     ],
     dependencies: [
@@ -24,7 +24,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 9562",
+            name: "IETF RFC 9562",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "RFC 4122", package: "ietf-rfc-4122"),
@@ -32,9 +32,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 9562 Tests",
+            name: "IETF RFC 9562 Tests",
             dependencies: [
-                .target(name: "RFC 9562")
+                .target(name: "IETF RFC 9562")
             ]
         ),
     ],

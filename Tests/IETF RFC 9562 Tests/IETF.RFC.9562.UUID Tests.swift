@@ -1,7 +1,7 @@
 import RFC_4122
 import Testing
 
-@testable import RFC_9562
+@testable import IETF_RFC_9562
 
 enum `IETF.RFC.9562.UUID Tests` {}
 
