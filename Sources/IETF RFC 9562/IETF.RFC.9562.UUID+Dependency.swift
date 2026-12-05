@@ -1,5 +1,5 @@
 import Dependency
-public import RFC_4122
+public import IETF_RFC_4122
 
 extension IETF.RFC.`9562`.UUID {
 

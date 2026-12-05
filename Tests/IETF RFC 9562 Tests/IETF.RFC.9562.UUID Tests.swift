@@ -1,4 +1,4 @@
-import RFC_4122
+import IETF_RFC_4122
 import Testing
 
 @testable import IETF_RFC_9562
@@ -114,16 +114,16 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
         #expect(uuid.versionNumber == 7)
         #expect(uuid.variant == .rfc4122)
 
-        #expect(uuid[0] == 0x01)
-        #expect(uuid[1] == 0x8e)
-        #expect(uuid[2] == 0xc3)
-        #expect(uuid[3] == 0xc5)
-        #expect(uuid[4] == 0xd4)
-        #expect(uuid[5] == 0x00)
+        #expect(uuid[Ordinal(UInt(0))] == 0x01)
+        #expect(uuid[Ordinal(UInt(1))] == 0x8e)
+        #expect(uuid[Ordinal(UInt(2))] == 0xc3)
+        #expect(uuid[Ordinal(UInt(3))] == 0xc5)
+        #expect(uuid[Ordinal(UInt(4))] == 0xd4)
+        #expect(uuid[Ordinal(UInt(5))] == 0x00)
 
-        #expect((uuid[6] & 0xF0) == 0x70)
+        #expect((uuid[Ordinal(UInt(6))] & 0xF0) == 0x70)
 
-        #expect((uuid[8] & 0xC0) == 0x80)
+        #expect((uuid[Ordinal(UInt(8))] & 0xC0) == 0x80)
     }
 
     @Test
@@ -134,7 +134,7 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
         #expect(uuid.versionNumber == 6)
         #expect(uuid.variant == .rfc4122)
 
-        #expect((uuid[6] & 0xF0) == 0x60)
+        #expect((uuid[Ordinal(UInt(6))] & 0xF0) == 0x60)
     }
 
     @Test
@@ -145,14 +145,14 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
         #expect(uuid.versionNumber == 8)
         #expect(uuid.variant == .rfc4122)
 
-        #expect((uuid[6] & 0xF0) == 0x80)
+        #expect((uuid[Ordinal(UInt(6))] & 0xF0) == 0x80)
     }
 
     @Test
     func `RFC 9562: Nil UUID byte verification`() {
         let uuid = IETF.RFC.`9562`.UUID.nil
         (0..<16).forEach { i in
-            #expect(uuid[i] == 0x00)
+            #expect(uuid[Ordinal(UInt(i))] == 0x00)
         }
 
         #expect(uuid.version9562 == nil)
@@ -162,7 +162,7 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
     func `RFC 9562: Max UUID byte verification`() {
         let uuid = IETF.RFC.`9562`.UUID.max
         (0..<16).forEach { i in
-            #expect(uuid[i] == 0xFF)
+            #expect(uuid[Ordinal(UInt(i))] == 0xFF)
         }
 
         #expect(uuid.version9562 == nil)
@@ -260,12 +260,12 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
 
         #expect(uuid.unixMilliseconds == timestamp)
 
-        #expect(uuid[0] == 0x01)
-        #expect(uuid[1] == 0x7F)
-        #expect(uuid[2] == 0x22)
-        #expect(uuid[3] == 0xE2)
-        #expect(uuid[4] == 0x79)
-        #expect(uuid[5] == 0xB0)
+        #expect(uuid[Ordinal(UInt(0))] == 0x01)
+        #expect(uuid[Ordinal(UInt(1))] == 0x7F)
+        #expect(uuid[Ordinal(UInt(2))] == 0x22)
+        #expect(uuid[Ordinal(UInt(3))] == 0xE2)
+        #expect(uuid[Ordinal(UInt(4))] == 0x79)
+        #expect(uuid[Ordinal(UInt(5))] == 0xB0)
     }
 
     @Test
@@ -275,7 +275,7 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
             using: MockRandom(pattern: 0xFF)
         )
 
-        #expect(uuid[6] == 0x7F)
+        #expect(uuid[Ordinal(UInt(6))] == 0x7F)
     }
 
     @Test
@@ -285,10 +285,10 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
             using: MockRandom(pattern: 0xFF)
         )
 
-        #expect(uuid[8] == 0xBF)
+        #expect(uuid[Ordinal(UInt(8))] == 0xBF)
 
         (9..<16).forEach { i in
-            #expect(uuid[i] == 0xFF)
+            #expect(uuid[Ordinal(UInt(i))] == 0xFF)
         }
     }
 
@@ -303,7 +303,7 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
         #expect(uuid.unixMilliseconds == 0)
 
         (0..<6).forEach { i in
-            #expect(uuid[i] == 0x00)
+            #expect(uuid[Ordinal(UInt(i))] == 0x00)
         }
     }
 
@@ -320,7 +320,7 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
         #expect(uuid.unixMilliseconds == maxTimestamp)
 
         (0..<6).forEach { i in
-            #expect(uuid[i] == 0xFF)
+            #expect(uuid[Ordinal(UInt(i))] == 0xFF)
         }
     }
 
@@ -365,17 +365,17 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
         )
 
         (0..<6).forEach { i in
-            #expect(uuid[i] == 0xFF)
+            #expect(uuid[Ordinal(UInt(i))] == 0xFF)
         }
 
-        #expect(uuid[6] == 0x8F)
+        #expect(uuid[Ordinal(UInt(6))] == 0x8F)
 
-        #expect(uuid[7] == 0xFF)
+        #expect(uuid[Ordinal(UInt(7))] == 0xFF)
 
-        #expect(uuid[8] == 0xBF)
+        #expect(uuid[Ordinal(UInt(8))] == 0xBF)
 
         (9..<16).forEach { i in
-            #expect(uuid[i] == 0xFF)
+            #expect(uuid[Ordinal(UInt(i))] == 0xFF)
         }
     }
 
@@ -391,8 +391,8 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
         )
 
         #expect(uuid.version9562 == .v8)
-        #expect(uuid[0] == 0x01)
-        #expect(uuid[15] == 0x10)
+        #expect(uuid[Ordinal(UInt(0))] == 0x01)
+        #expect(uuid[Ordinal(UInt(15))] == 0x10)
     }
 }
 

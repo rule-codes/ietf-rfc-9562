@@ -1,5 +1,5 @@
 public import IETF_RFC
-public import RFC_4122
+public import IETF_RFC_4122
 
 extension IETF.RFC {
     public enum `9562` {}
