@@ -151,7 +151,7 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
     @Test
     func `RFC 9562: Nil UUID byte verification`() {
         let uuid = IETF.RFC.`9562`.UUID.nil
-        (0..<16).forEach { i in
+        for i in (0..<16) {
             #expect(uuid[Ordinal(UInt(i))] == 0x00)
         }
 
@@ -161,7 +161,7 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
     @Test
     func `RFC 9562: Max UUID byte verification`() {
         let uuid = IETF.RFC.`9562`.UUID.max
-        (0..<16).forEach { i in
+        for i in (0..<16) {
             #expect(uuid[Ordinal(UInt(i))] == 0xFF)
         }
 
@@ -287,7 +287,7 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
 
         #expect(uuid[Ordinal(UInt(8))] == 0xBF)
 
-        (9..<16).forEach { i in
+        for i in (9..<16) {
             #expect(uuid[Ordinal(UInt(i))] == 0xFF)
         }
     }
@@ -302,7 +302,7 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
         #expect(uuid.version9562 == .v7)
         #expect(uuid.unixMilliseconds == 0)
 
-        (0..<6).forEach { i in
+        for i in (0..<6) {
             #expect(uuid[Ordinal(UInt(i))] == 0x00)
         }
     }
@@ -319,7 +319,7 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
         #expect(uuid.version9562 == .v7)
         #expect(uuid.unixMilliseconds == maxTimestamp)
 
-        (0..<6).forEach { i in
+        for i in (0..<6) {
             #expect(uuid[Ordinal(UInt(i))] == 0xFF)
         }
     }
@@ -364,7 +364,7 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
             )
         )
 
-        (0..<6).forEach { i in
+        for i in (0..<6) {
             #expect(uuid[Ordinal(UInt(i))] == 0xFF)
         }
 
@@ -374,7 +374,7 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
 
         #expect(uuid[Ordinal(UInt(8))] == 0xBF)
 
-        (9..<16).forEach { i in
+        for i in (9..<16) {
             #expect(uuid[Ordinal(UInt(i))] == 0xFF)
         }
     }
