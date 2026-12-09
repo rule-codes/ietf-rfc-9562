@@ -1,6 +1,6 @@
 # ietf-rfc-9562
 
-Use this package when you need the parts of RFC 9562 that RFC 4122 lacks: making time-ordered version 7 UUIDs, making custom version 8 UUIDs, reading the timestamp out of a version 7 UUID, recognising versions 6 to 8, and the nil and max UUIDs. Start from `IETF.RFC.`9562`.UUID`, which is the same type as `IETF.RFC.`4122`.UUID`, so parsing and formatting come from ietf-rfc-4122. If you want UUID generation already bound to the platform's random number generator, use swift-uuids.
+Use this package when you need the parts of RFC 9562 that RFC 4122 lacks: making time-ordered version 7 UUIDs, making custom version 8 UUIDs, reading the timestamp out of a version 7 UUID, recognising versions 6 to 8, and the nil and max UUIDs. Start from `IETF.RFC.`9562`.UUID`, which is the same type as `IETF.RFC.`4122`.UUID`, so parsing and formatting come from ietf-rfc-4122. If you want UUID generation already bound to the platform's random number generator, use ietf-rfc-9562.
 
 ## Laws
 
