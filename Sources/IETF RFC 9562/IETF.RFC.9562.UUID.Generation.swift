@@ -6,8 +6,7 @@ extension IETF.RFC.`9562` {
 
         associatedtype RandomError: Swift::Error
 
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the random source fills the bytes it is given; a buffer pointer is its established contract.
+        @unsafe
         func fill(_ buffer: UnsafeMutableRawBufferPointer) throws(RandomError)
     }
 }
@@ -58,8 +57,7 @@ extension IETF.RFC.`9562`.UUID {
         return Self(bytes: bytes)
     }
 
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the random source fills the bytes it is given; a buffer pointer is its established contract.
+    @unsafe
     public static func v7<E: Swift::Error>(
         timestamp: IETF.RFC.`9562`.Timestamp,
         fillRandom: (UnsafeMutableRawBufferPointer) throws(E) -> Void
