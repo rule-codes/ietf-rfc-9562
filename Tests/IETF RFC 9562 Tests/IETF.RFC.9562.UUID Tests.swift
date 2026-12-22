@@ -421,3 +421,20 @@ extension `IETF.RFC.9562.UUID Tests`.Test.`Edge Case` {
         )
     }
 }
+
+extension `IETF.RFC.9562.UUID Tests`.Test.Integration {
+    @Test
+    func `Timestamps order by their milliseconds`() throws {
+        let earlier = try IETF.RFC.`9562`.Timestamp(unixMilliseconds: 1)
+        let later = try IETF.RFC.`9562`.Timestamp(unixMilliseconds: 2)
+        #expect(earlier < later && !(later < earlier))
+    }
+
+    @Test
+    func `A v7 without a random of its own takes the scope's, and says so when a test binds none`() throws {
+        let timestamp = try IETF.RFC.`9562`.Timestamp(unixMilliseconds: 2)
+        #expect(throws: IETF.RFC.`4122`.Random.Error.unbound) {
+            try IETF.RFC.`9562`.UUID.v7(timestamp: timestamp)
+        }
+    }
+}
