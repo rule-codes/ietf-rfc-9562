@@ -1,19 +1,8 @@
 public import IETF_RFC_4122
 
-extension IETF.RFC.`9562` {
-
-    public protocol RandomProvider: Sendable {
-
-        associatedtype RandomError: Swift::Error
-
-        @unsafe
-        func fill(_ buffer: UnsafeMutableRawBufferPointer) throws(RandomError)
-    }
-}
-
 extension IETF.RFC.`9562`.UUID {
 
-    public static func v7<R: IETF.RFC.`9562`.RandomProvider>(
+    public static func v7<R: IETF.RFC.`4122`.RandomProvider>(
         timestamp: IETF.RFC.`9562`.Timestamp,
         using random: R
     ) throws(R.RandomError) -> Self {

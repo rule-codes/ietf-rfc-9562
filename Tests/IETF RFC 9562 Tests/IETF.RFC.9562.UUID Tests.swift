@@ -211,7 +211,7 @@ extension `IETF.RFC.9562.UUID Tests`.Test.`Edge Case` {
     }
 }
 
-private struct MockRandom: IETF.RFC.`9562`.RandomProvider {
+private struct MockRandom: IETF.RFC.`4122`.RandomProvider {
     let pattern: UInt8
 }
 
@@ -223,7 +223,7 @@ extension MockRandom {
     }
 }
 
-private struct SequentialRandom: IETF.RFC.`9562`.RandomProvider {
+private struct SequentialRandom: IETF.RFC.`4122`.RandomProvider {
     let start: UInt8
 }
 

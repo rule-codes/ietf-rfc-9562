@@ -28,7 +28,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### IETF_RFC_9562
 
 - `IETF.RFC.9562` (enum)
-- `IETF.RFC.9562.RandomProvider` (protocol)
 - `IETF.RFC.9562.Timestamp` (struct)
 - `IETF.RFC.9562.Timestamp.Error` (enum)
 - `IETF.RFC.9562.UUID` (typealias)
