@@ -1,12 +1,35 @@
 # ietf-rfc-9562
 
-Use this package when you need the parts of RFC 9562 that RFC 4122 lacks: making time-ordered version 7 UUIDs, making custom version 8 UUIDs, reading the timestamp out of a version 7 UUID, recognising versions 6 to 8, and the nil and max UUIDs. Start from `IETF.RFC.`9562`.UUID`, which is the same type as `IETF.RFC.`4122`.UUID`, so parsing and formatting come from ietf-rfc-4122. If you want UUID generation already bound to the platform's random number generator, use ietf-rfc-9562.
+Use this package when you need the parts of RFC 9562 that RFC 4122 lacks: making time-ordered version 7 UUIDs, making custom version 8 UUIDs, reading the timestamp out of a version 7 UUID, recognising versions 6 to 8, and the nil and max UUIDs.
 
-## Laws
+Class: standard.
 
-- `IETF.RFC.`9562`.Timestamp(unixMilliseconds:)` throws `IETF.RFC.`9562`.Timestamp.Error.outOfRange` unless the milliseconds fit in 48 bits, from 0 through 0xFFFF_FFFF_FFFF.
-- `IETF.RFC.`9562`.UUID.v7(timestamp:using:)` puts the timestamp in the first 48 bits, big-endian, and fills the other 80 bits from the random source. It then overwrites the version and variant bits, which leaves 74 random bits.
-- `IETF.RFC.`9562`.UUID.v7(timestamp:)` without a random source draws from the `IETF.RFC.`4122`.Random` in the current dependency scope.
-- `IETF.RFC.`9562`.UUID.v8(customBytes:)` keeps every byte you pass except the version and variant bits, which it sets to version 8 and the RFC 4122 variant.
-- `IETF.RFC.`9562`.UUID.unixMilliseconds` and `IETF.RFC.`9562`.UUID.unixSeconds` are nil for any UUID that is not version 7. `IETF.RFC.`9562`.UUID.unixSeconds` rounds down to whole seconds.
-- `IETF.RFC.`9562`.UUID.version9562` is nil when the version field is 0 or above 8. That includes `IETF.RFC.`9562`.UUID.nil` and `IETF.RFC.`9562`.UUID.max`.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ietf-rfc-9562", branch: "main")`
+- `.product(name: "IETF RFC 9562", package: "ietf-rfc-9562")`
+
+## Products
+
+- `IETF RFC 9562` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### IETF_RFC_9562
+
+- `IETF.RFC.9562` (enum)
+- `IETF.RFC.9562.RandomProvider` (protocol)
+- `IETF.RFC.9562.Timestamp` (struct)
+- `IETF.RFC.9562.Timestamp.Error` (enum)
+- `IETF.RFC.9562.UUID` (typealias)
+- `IETF.RFC.9562.Version` (enum)
