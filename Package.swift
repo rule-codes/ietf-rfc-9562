@@ -15,25 +15,63 @@ let package = Package(
         .library(
             name: "IETF RFC 9562",
             targets: ["IETF RFC 9562"]
-        )
+        ),
+        .library(
+            name: "IETF RFC 9562 Dependency",
+            targets: ["IETF RFC 9562 Dependency"]
+        ),
+        .library(
+            name: "IETF RFC 9562 Test Support",
+            targets: ["IETF RFC 9562 Test Support"]
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-4122", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/ascii",
+            branch: "main"
+        ),
+        .package(
+            url: "https://github.com/rule-codes/dependency",
+            branch: "main"
+        ),
     ],
     targets: [
         .target(
             name: "IETF RFC 9562",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
-                .product(name: "IETF RFC 4122", package: "ietf-rfc-4122"),
+                .product(name: "ASCII", package: "ascii"),
+            ]
+        ),
+        .target(
+            name: "IETF RFC 9562 Dependency",
+            dependencies: [
+                .target(name: "IETF RFC 9562"),
+                .product(name: "Dependency", package: "dependency"),
+            ]
+        ),
+        .target(
+            name: "IETF RFC 9562 Test Support",
+            dependencies: [
+                .target(name: "IETF RFC 9562")
+            ],
+            path: "Tests/Support"
+        ),
+        .testTarget(
+            name: "IETF RFC 9562 Dependency Tests",
+            dependencies: [
+                .target(name: "IETF RFC 9562 Dependency"),
+                .product(name: "Dependency Test Support", package: "dependency"),
             ]
         ),
         .testTarget(
             name: "IETF RFC 9562 Tests",
             dependencies: [
-                .target(name: "IETF RFC 9562"),
-                .product(name: "IETF RFC 4122", package: "ietf-rfc-4122"),
+                .target(name: "IETF RFC 9562")
+            ],
+            exclude: [
+                "IETF.RFC.9562.UUID Foundation Comparison Tests.swift"
             ]
         ),
     ],

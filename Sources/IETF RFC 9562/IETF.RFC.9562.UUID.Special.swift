@@ -1,5 +1,3 @@
-public import IETF_RFC_4122
-
 extension IETF.RFC.`9562`.UUID {
 
     public static let `nil` = Self(

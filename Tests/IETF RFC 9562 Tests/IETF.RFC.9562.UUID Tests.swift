@@ -1,4 +1,3 @@
-import IETF_RFC_4122
 import Testing
 
 @testable import IETF_RFC_9562
@@ -83,13 +82,6 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
             return
         }
         #expect(seconds == 0x018E_0B69_7C00 / 1000)
-    }
-
-    @Test
-    func `IETF.RFC.9562.UUID is IETF.RFC.4122.UUID`() throws {
-        let rfc9562uuid: IETF.RFC.`9562`.UUID = try IETF.RFC.`9562`.UUID("550e8400-e29b-41d4-a716-446655440000")
-        let rfc4122uuid: IETF.RFC.`4122`.UUID = rfc9562uuid
-        #expect(rfc4122uuid == rfc9562uuid)
     }
 }
 
@@ -211,7 +203,7 @@ extension `IETF.RFC.9562.UUID Tests`.Test.`Edge Case` {
     }
 }
 
-private struct MockRandom: IETF.RFC.`4122`.RandomProvider {
+private struct MockRandom: IETF.RFC.`9562`.RandomProvider {
     let pattern: UInt8
 }
 
@@ -223,7 +215,7 @@ extension MockRandom {
     }
 }
 
-private struct SequentialRandom: IETF.RFC.`4122`.RandomProvider {
+private struct SequentialRandom: IETF.RFC.`9562`.RandomProvider {
     let start: UInt8
 }
 

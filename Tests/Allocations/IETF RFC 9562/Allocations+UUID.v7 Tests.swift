@@ -4,7 +4,7 @@
     import Testing
 
     extension Allocations {
-        struct Zeros: IETF.RFC.`4122`.RandomProvider {
+        struct Zeros: IETF.RFC.`9562`.RandomProvider {
             func fill(_ buffer: UnsafeMutableRawBufferPointer) {
                 unsafe buffer.initializeMemory(as: UInt8.self, repeating: 0)
             }
