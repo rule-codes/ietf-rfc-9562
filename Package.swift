@@ -32,7 +32,8 @@ let package = Package(
         .testTarget(
             name: "IETF RFC 9562 Tests",
             dependencies: [
-                .target(name: "IETF RFC 9562")
+                .target(name: "IETF RFC 9562"),
+                .product(name: "IETF RFC 4122", package: "ietf-rfc-4122"),
             ]
         ),
     ],
