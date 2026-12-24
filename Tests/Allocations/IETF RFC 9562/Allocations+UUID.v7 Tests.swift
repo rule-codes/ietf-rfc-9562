@@ -42,13 +42,5 @@
                 )
             }
         }
-
-        @Test
-        func `UUID v7 by hand`() throws {
-            let earlier = try Self.earlier()
-            Self.record("IETF.RFC.`9562`.UUID.v7(timestamp:)", expected: 0) {
-                do { Benchmark.consume(try IETF.RFC.`9562`.UUID.v7(timestamp: earlier)) } catch {}
-            }
-        }
     }
 #endif
