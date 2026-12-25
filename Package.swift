@@ -25,6 +25,9 @@ let package = Package(
             targets: ["IETF RFC 9562 Test Support"]
         ),
     ],
+    traits: [
+        .trait(name: "Dependency", description: "IETF RFC 9562 Dependency: the UUID generator, random source and hash provider as dependency values")
+    ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
         .package(
@@ -48,7 +51,7 @@ let package = Package(
             name: "IETF RFC 9562 Dependency",
             dependencies: [
                 .target(name: "IETF RFC 9562"),
-                .product(name: "Dependency", package: "dependency"),
+                .product(name: "Dependency", package: "dependency", condition: .when(traits: ["Dependency"])),
             ]
         ),
         .target(
@@ -62,7 +65,7 @@ let package = Package(
             name: "IETF RFC 9562 Dependency Tests",
             dependencies: [
                 .target(name: "IETF RFC 9562 Dependency"),
-                .product(name: "Dependency Test Support", package: "dependency"),
+                .product(name: "Dependency Test Support", package: "dependency", condition: .when(traits: ["Dependency"])),
             ]
         ),
         .testTarget(

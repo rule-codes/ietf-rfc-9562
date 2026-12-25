@@ -10,7 +10,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/ietf-rfc-9562", branch: "main")`
 - `.product(name: "IETF RFC 9562", package: "ietf-rfc-9562")`
-- `.product(name: "IETF RFC 9562 Dependency", package: "ietf-rfc-9562")`
+- `.product(name: "IETF RFC 9562 Dependency", package: "ietf-rfc-9562")`, which needs `traits: ["Dependency"]` on the `.package` line
 - `.product(name: "IETF RFC 9562 Test Support", package: "ietf-rfc-9562")`
 
 ## Products
@@ -18,6 +18,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `IETF RFC 9562` (library)
 - `IETF RFC 9562 Dependency` (library)
 - `IETF RFC 9562 Test Support` (library)
+
+## Traits
+
+- `Dependency`
 
 ## Platforms
 

@@ -1,4 +1,4 @@
-#if canImport(CryptoKit)
+#if Dependency && canImport(CryptoKit)
     public import Dependency
     public import IETF_RFC_9562
     internal import CryptoKit
