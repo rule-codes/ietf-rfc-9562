@@ -49,7 +49,7 @@
             let buffer = UnsafeMutableRawBufferPointer.allocate(byteCount: 16, alignment: 1)
             defer { unsafe buffer.deallocate() }
             Self.record("IETF.RFC.`9562`.Random.fill(_:)", expected: 0) {
-                try? unsafe random.fill(buffer)
+                do { try unsafe random.fill(buffer) } catch {}
                 Benchmark.consume(unsafe buffer[0])
             }
         }
