@@ -5,14 +5,7 @@
     extension IETF.RFC.`9562`.UUID.Generator: Dependency.Key {
 
         public static var liveValue: Self {
-            Self {
-                unsafe IETF.RFC.`9562`.UUID.v4(fillRandom: { buffer in
-                    var generator = SystemRandomNumberGenerator()
-                    for index in (0..<16) {
-                        unsafe buffer[index] = generator.next()
-                    }
-                })
-            }
+            Self { .random() }
         }
 
         public static var testValue: Self {

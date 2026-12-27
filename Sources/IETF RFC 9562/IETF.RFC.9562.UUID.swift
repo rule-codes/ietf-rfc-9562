@@ -61,19 +61,6 @@ extension IETF.RFC.`9562`.UUID: Hashable {
 
 extension IETF.RFC.`9562`.UUID {
 
-    public subscript(index: Ordinal) -> UInt8 {
-        get {
-            precondition(index < 16, "UUID byte index out of range")
-            let offset = Int(bitPattern: index)
-            return Swift::withUnsafeBytes(of: bytes) { unsafe $0[offset] }
-        }
-        set {
-            precondition(index < 16, "UUID byte index out of range")
-            let offset = Int(bitPattern: index)
-            Swift::withUnsafeMutableBytes(of: &bytes) { unsafe $0[offset] = newValue }
-        }
-    }
-
     public var byteArray: [UInt8] {
         Swift::withUnsafeBytes(of: bytes) { unsafe Array($0) }
     }
@@ -103,9 +90,10 @@ extension IETF.RFC.`9562`.UUID {
         var high: UInt64 = 0
         var low: UInt64 = 0
         var nibbles = 0
-        var offset = 0
+        var next = 0
         for unit in utf8 {
-            defer { offset += 1 }
+            let offset = next
+            next += 1
             if hyphenated, Self.isHyphenPosition(offset) { continue }
             guard unit < 0x80, let value = ASCII.Hexadecimal.value(ASCII.Code(unit)) else {
                 throw .invalidCharacter(character(at: offset, in: string), at: offset)
@@ -137,12 +125,12 @@ extension IETF.RFC.`9562`.UUID {
     }
 
     private static func character(at offset: Int, in string: Swift::String) -> Character {
-        let utf8 = string.utf8
-        var iterator = utf8[utf8.index(utf8.startIndex, offsetBy: offset)...].makeIterator()
+        var units = string.utf8.dropFirst(offset).makeIterator()
         var decoder = Unicode.UTF8()
-        guard case .scalarValue(let scalar) = decoder.decode(&iterator) else {
-            return "\u{FFFD}"
+        var character: Character = "\u{FFFD}"
+        if case .scalarValue(let scalar) = decoder.decode(&units) {
+            character = Character(scalar)
         }
-        return Character(scalar)
+        return character
     }
 }

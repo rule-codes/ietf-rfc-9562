@@ -55,6 +55,21 @@
         }
 
         @Test
+        func `Every test value of a root goes on with its one sequence while another root starts its own`() {
+            func next(in root: __DependencyContext.Root) -> UInt64 {
+                Dependency<Never>.Context.$root.withValue(root) {
+                    Self.counter(of: IETF.RFC.`9562`.UUID.Generator.testValue())
+                }
+            }
+            let first = Dependency<Never>.Context.Root()
+            let second = Dependency<Never>.Context.Root()
+            #expect(next(in: first) == 0)
+            #expect(next(in: first) == 1)
+            #expect(next(in: second) == 0)
+            #expect(next(in: first) == 2)
+        }
+
+        @Test
         func `A constant generator repeats its value`() {
             let fixed = IETF.RFC.`9562`.UUID.dns
             withDependencies {

@@ -11,6 +11,16 @@
         }
 
         @Test
+        func `v4 takes its bytes from the bound random source`() throws {
+            let uuid = try withDependencies {
+                $0[IETF.RFC.`9562`.Random.self] = IETF.RFC.`9562`.Random.testValue
+            } operation: {
+                try IETF.RFC.`9562`.UUID.v4()
+            }
+            #expect(uuid.description == "00010203-0405-4607-8809-0a0b0c0d0e0f")
+        }
+
+        @Test
         func `v4 with the test source takes its bytes in order and sets version 4`() throws {
             let uuid = try IETF.RFC.`9562`.UUID.v4(using: IETF.RFC.`9562`.Random.testValue)
             #expect(uuid.description == "00010203-0405-4607-8809-0a0b0c0d0e0f")

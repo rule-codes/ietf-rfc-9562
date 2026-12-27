@@ -4,8 +4,8 @@
     import Testing
 
     extension Allocations {
-        static let sixteen = [UInt8](repeating: 7, count: 16)
-        static let twenty = [UInt8](repeating: 7, count: 20)
+        static let sixteen = InlineArray<16, UInt8>(repeating: 7)
+        static let twenty = InlineArray<20, UInt8>(repeating: 7)
         static let name: [UInt8] = [0x78]
         static let hash = IETF.RFC.`9562`.Hash(md5: { _ in sixteen }, sha1: { _ in twenty })
 
@@ -38,6 +38,27 @@
         func `UUID v5 name by hand`() {
             Self.record("IETF.RFC.`9562`.UUID.v5(namespace:name:using:)", expected: 2) {
                 Benchmark.consume(IETF.RFC.`9562`.UUID.v5(namespace: .dns, name: "x", using: Self.hash))
+            }
+        }
+
+        @Test
+        func `Hash init by hand`() {
+            Self.record("IETF.RFC.`9562`.Hash.init(md5:sha1:)", expected: 0) {
+                Benchmark.consume(IETF.RFC.`9562`.Hash(md5: { _ in Self.sixteen }, sha1: { _ in Self.twenty }))
+            }
+        }
+
+        @Test
+        func `Hash md5 by hand`() {
+            Self.record("IETF.RFC.`9562`.Hash.md5(_:)", expected: 0) {
+                Benchmark.consume(Self.hash.md5(Self.name))
+            }
+        }
+
+        @Test
+        func `Hash sha1 by hand`() {
+            Self.record("IETF.RFC.`9562`.Hash.sha1(_:)", expected: 0) {
+                Benchmark.consume(Self.hash.sha1(Self.name))
             }
         }
 

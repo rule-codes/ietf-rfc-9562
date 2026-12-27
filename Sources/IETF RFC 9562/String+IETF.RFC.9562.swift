@@ -18,67 +18,55 @@ extension IETF.RFC.`9562`.UUID {
 
     public func string(_ format: Format, case letterCase: ASCII.Case = .lower) -> String {
 
-        @inline(always)
-        func hex(_ nibble: UInt8) -> UInt8 {
-            guard let code = ASCII.Hexadecimal.code(nibble, case: letterCase) else {
-                preconditionFailure("A nibble is below 16, so it always has a hexadecimal digit")
-            }
-            return code.underlying
+        func hex(_ byte: UInt8) -> (high: UInt8, low: UInt8) {
+            let codes = ASCII.Hexadecimal.codes(byte, case: letterCase)
+            return (high: codes.high.underlying, low: codes.low.underlying)
         }
 
-        let capacity = format == .hyphenated ? 36 : 32
-        let hyphen: UInt8 = 0x2D
+        let a = hex(bytes.0)
+        let b = hex(bytes.1)
+        let c = hex(bytes.2)
+        let d = hex(bytes.3)
+        let e = hex(bytes.4)
+        let f = hex(bytes.5)
+        let g = hex(bytes.6)
+        let h = hex(bytes.7)
+        let i = hex(bytes.8)
+        let j = hex(bytes.9)
+        let k = hex(bytes.10)
+        let l = hex(bytes.11)
+        let m = hex(bytes.12)
+        let n = hex(bytes.13)
+        let o = hex(bytes.14)
+        let p = hex(bytes.15)
 
-        return String(unsafeUninitializedCapacity: capacity) { buffer in
-            var i = 0
+        switch format {
+        case .hyphenated:
+            let hyphen = ASCII.Code.hyphen.underlying
+            let text: InlineArray<36, UInt8> = [
+                a.high, a.low, b.high, b.low, c.high, c.low, d.high, d.low,
+                hyphen,
+                e.high, e.low, f.high, f.low,
+                hyphen,
+                g.high, g.low, h.high, h.low,
+                hyphen,
+                i.high, i.low, j.high, j.low,
+                hyphen,
+                k.high, k.low, l.high, l.low, m.high, m.low, n.high, n.low,
+                o.high, o.low, p.high, p.low,
+            ]
+            return text.span.withUnsafeBufferPointer { unsafe String(decoding: $0, as: UTF8.self) }
 
-            @inline(always)
-            func writeByte(_ byte: UInt8) {
-                unsafe buffer[i] = hex(byte >> 4)
-                unsafe buffer[i + 1] = hex(byte & 0x0F)
-                i += 2
-            }
-
-            @inline(always)
-            func writeHyphen() {
-                unsafe buffer[i] = hyphen
-                i += 1
-            }
-
-            Swift::withUnsafeBytes(of: bytes) { rawBytes in
-                if format == .hyphenated {
-
-                    unsafe writeByte(rawBytes[0])
-                    unsafe writeByte(rawBytes[1])
-                    unsafe writeByte(rawBytes[2])
-                    unsafe writeByte(rawBytes[3])
-                    writeHyphen()
-
-                    unsafe writeByte(rawBytes[4])
-                    unsafe writeByte(rawBytes[5])
-                    writeHyphen()
-
-                    unsafe writeByte(rawBytes[6])
-                    unsafe writeByte(rawBytes[7])
-                    writeHyphen()
-
-                    unsafe writeByte(rawBytes[8])
-                    unsafe writeByte(rawBytes[9])
-                    writeHyphen()
-
-                    unsafe writeByte(rawBytes[10])
-                    unsafe writeByte(rawBytes[11])
-                    unsafe writeByte(rawBytes[12])
-                    unsafe writeByte(rawBytes[13])
-                    unsafe writeByte(rawBytes[14])
-                    unsafe writeByte(rawBytes[15])
-                } else {
-
-                    for element in (0..<16) { unsafe writeByte(rawBytes[element]) }
-                }
-            }
-
-            return i
+        case .compacted:
+            let text: InlineArray<32, UInt8> = [
+                a.high, a.low, b.high, b.low, c.high, c.low, d.high, d.low,
+                e.high, e.low, f.high, f.low,
+                g.high, g.low, h.high, h.low,
+                i.high, i.low, j.high, j.low,
+                k.high, k.low, l.high, l.low, m.high, m.low, n.high, n.low,
+                o.high, o.low, p.high, p.low,
+            ]
+            return text.span.withUnsafeBufferPointer { unsafe String(decoding: $0, as: UTF8.self) }
         }
     }
 }

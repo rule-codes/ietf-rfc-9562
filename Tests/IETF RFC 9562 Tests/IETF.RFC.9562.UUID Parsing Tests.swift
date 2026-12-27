@@ -43,9 +43,9 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
     @Test
     func `Byte subscript access`() throws {
         let uuid = try IETF.RFC.`9562`.UUID("550e8400-e29b-41d4-a716-446655440000")
-        #expect(uuid[0 as Ordinal] == 0x55)
-        #expect(uuid[1 as Ordinal] == 0x0e)
-        #expect(uuid[15 as Ordinal] == 0x00)
+        #expect(uuid.bytes.0 == 0x55)
+        #expect(uuid.bytes.1 == 0x0e)
+        #expect(uuid.bytes.15 == 0x00)
     }
 
     @Test
@@ -126,10 +126,10 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
         let uuid = try IETF.RFC.`9562`.UUID("6ba7b810-9dad-11d1-80b4-00c04fd430c8")
         #expect(uuid.version == .v1)
         #expect(uuid.variant == .rfc4122)
-        #expect(uuid[0 as Ordinal] == 0x6b)
-        #expect(uuid[1 as Ordinal] == 0xa7)
-        #expect(uuid[2 as Ordinal] == 0xb8)
-        #expect(uuid[3 as Ordinal] == 0x10)
+        #expect(uuid.bytes.0 == 0x6b)
+        #expect(uuid.bytes.1 == 0xa7)
+        #expect(uuid.bytes.2 == 0xb8)
+        #expect(uuid.bytes.3 == 0x10)
     }
 
     @Test
@@ -266,7 +266,7 @@ private struct TestHashProvider: IETF.RFC.`9562`.HashProvider {}
 
 extension TestHashProvider {
 
-    func md5(_ data: [UInt8]) -> [UInt8] {
+    func md5(_ data: [UInt8]) -> InlineArray<16, UInt8> {
 
         if data.count == 31 && data[0] == 0x6b && data[16] == 0x77 {
 
@@ -278,10 +278,10 @@ extension TestHashProvider {
             ]
         }
 
-        return [UInt8](repeating: 0, count: 16)
+        return InlineArray(repeating: 0)
     }
 
-    func sha1(_ data: [UInt8]) -> [UInt8] {
+    func sha1(_ data: [UInt8]) -> InlineArray<20, UInt8> {
         if data.count == 31 && data[0] == 0x6b && data[16] == 0x77 {
 
             return [
@@ -292,7 +292,7 @@ extension TestHashProvider {
                 0x00, 0x00, 0x00, 0x00,
             ]
         }
-        return [UInt8](repeating: 0, count: 20)
+        return InlineArray(repeating: 0)
     }
 }
 
@@ -436,9 +436,9 @@ extension `IETF.RFC.9562.UUID Tests`.Test.Unit {
     func `v4 preserves random bits correctly`() {
         let uuid = IETF.RFC.`9562`.UUID.v4(using: MockRandom(pattern: 0xFF))
 
-        #expect(uuid[6 as Ordinal] == 0x4F)
+        #expect(uuid.bytes.6 == 0x4F)
 
-        #expect(uuid[8 as Ordinal] == 0xBF)
+        #expect(uuid.bytes.8 == 0xBF)
 
         for i in [0, 1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15] {
             #expect(uuid.byteArray[i] == 0xFF)

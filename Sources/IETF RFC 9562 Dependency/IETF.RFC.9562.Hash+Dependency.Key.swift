@@ -13,31 +13,33 @@
                     data.withUnsafeBufferPointer {
                         unsafe hasher.update(bufferPointer: UnsafeRawBufferPointer($0))
                     }
-                    return Array(hasher.finalize())
+                    return InlineArray(leading: hasher.finalize())
                 },
                 sha1: { data in
                     var hasher = Insecure.SHA1()
                     data.withUnsafeBufferPointer {
                         unsafe hasher.update(bufferPointer: UnsafeRawBufferPointer($0))
                     }
-                    return Array(hasher.finalize())
+                    return InlineArray(leading: hasher.finalize())
                 }
             )
         }
 
         public static var testValue: IETF.RFC.`9562`.Hash {
             IETF.RFC.`9562`.Hash(
-                md5: { data in
-                    var result = [UInt8](repeating: 0, count: 16)
-                    for element in (0..<min(data.count, 16)) { result[element] = data[element] }
-                    return result
-                },
-                sha1: { data in
-                    var result = [UInt8](repeating: 0, count: 20)
-                    for element in (0..<min(data.count, 20)) { result[element] = data[element] }
-                    return result
-                }
+                md5: { data in InlineArray(leading: data) },
+                sha1: { data in InlineArray(leading: data) }
             )
+        }
+    }
+
+    extension InlineArray where Element == UInt8 {
+
+        fileprivate init(leading bytes: some Swift.Sequence<UInt8>) {
+            self.init(repeating: 0)
+            for (index, byte) in zip(indices, bytes) {
+                self[index] = byte
+            }
         }
     }
 #endif
