@@ -14,7 +14,11 @@
     extension IETF.RFC.`9562`.UUID.Generator.Sequences {
 
         fileprivate struct Entry: Sendable {
-            weak let root: __DependencyContext.Root?
+            #if hasFeature(Embedded)
+                let root: __DependencyContext.Root?
+            #else
+                weak let root: __DependencyContext.Root?
+            #endif
             let generator: IETF.RFC.`9562`.UUID.Generator
         }
 
