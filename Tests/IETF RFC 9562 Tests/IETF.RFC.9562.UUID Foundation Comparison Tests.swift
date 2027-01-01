@@ -6,7 +6,7 @@ import Time
 @testable import IETF_RFC_9562
 
 extension `IETF.RFC.9562.UUID Tests`.Test {
-    @Suite(.serialized)
+    @Suite
     struct `Foundation Comparison` {}
 }
 
