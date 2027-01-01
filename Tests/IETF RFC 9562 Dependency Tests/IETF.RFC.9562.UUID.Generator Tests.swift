@@ -1,6 +1,7 @@
 #if Dependency
     import Dependency_Test_Support
     import IETF_RFC_9562_Dependency
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @Suite(.dependencies)
@@ -81,7 +82,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `Child tasks share one incrementing sequence`() async {
             let values = await withDependencies {
                 $0.uuid = .incrementing
