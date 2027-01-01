@@ -26,10 +26,12 @@ let package = Package(
         ),
     ],
     traits: [
-        .trait(name: "Dependency", description: "IETF RFC 9562 Dependency: the UUID generator, random source and hash provider as dependency values")
+        .trait(name: "Coder", description: "A UUID as coder's Textual, which states its text for every format"),
+        .trait(name: "Dependency", description: "IETF RFC 9562 Dependency: the UUID generator, random source and hash provider as dependency values"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
+        .package(url: "https://github.com/rule-codes/coder", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/ascii",
             branch: "main"
@@ -46,6 +48,7 @@ let package = Package(
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "ASCII", package: "ascii"),
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
             ]
         ),
         .target(
@@ -73,7 +76,8 @@ let package = Package(
         .testTarget(
             name: "IETF RFC 9562 Tests",
             dependencies: [
-                .target(name: "IETF RFC 9562")
+                .target(name: "IETF RFC 9562"),
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
             ],
             exclude: [
                 "IETF.RFC.9562.UUID Foundation Comparison Tests.swift"
