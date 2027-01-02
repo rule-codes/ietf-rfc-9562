@@ -77,6 +77,7 @@ let package = Package(
             name: "IETF RFC 9562 Tests",
             dependencies: [
                 .target(name: "IETF RFC 9562"),
+                .target(name: "IETF RFC 9562 Test Support"),
                 .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
             ],
             exclude: [
